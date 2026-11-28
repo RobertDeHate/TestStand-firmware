@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestStand firmware v4.6</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d1d1b; --muted: #5d5b55;
+    --line: #dcd9d2; --accent: #b4441b; --accent-ink: #ffffff; --warn-bg: #fff4e5; --warn-line: #e8b66b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1b1a18; --card: #252421; --ink: #ecebe7; --muted: #a9a69e;
+      --line: #3a3834; --accent: #e0703f; --accent-ink: #1b1a18; --warn-bg: #3a2e1c; --warn-line: #8a6a33;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  header { margin-bottom: 28px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .version { color: var(--muted); margin: 0; }
+  .version strong { color: var(--ink); }
+  section {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 22px 24px; margin-bottom: 18px;
+  }
+  h2 { font-size: 1.25rem; margin: 0 0 2px; }
+  .board { color: var(--muted); margin: 0 0 14px; font-size: 0.95rem; }
+  ol { padding-left: 1.3em; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+  .action { margin: 6px 0 4px; }
+  .btn, esp-web-install-button button {
+    display: inline-block; background: var(--accent); color: var(--accent-ink);
+    border: 0; border-radius: 8px; padding: 11px 20px; font: inherit; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .btn:hover, esp-web-install-button button:hover { filter: brightness(1.08); }
+  .note { color: var(--muted); font-size: 0.93rem; margin: 10px 0 0; }
+  .warn {
+    background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 8px;
+    padding: 12px 14px; margin: 0 0 18px;
+  }
+  .warn p { margin: 0; }
+  .warn p + p { margin-top: 6px; }
+  kbd {
+    font: 0.85em ui-monospace, Consolas, monospace; border: 1px solid var(--line);
+    border-bottom-width: 2px; border-radius: 4px; padding: 1px 5px; background: var(--bg);
+  }
+  footer { color: var(--muted); font-size: 0.85rem; margin-top: 26px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>TestStand firmware</h1>
+    <p class="version">Version <strong>v4.6</strong> &middot; built 2026-11-28</p>
+  </header>
+
+  <div class="warn">
+    <p><strong>Update both units to the same version.</strong> A Controller and a Sample Box on
+      different versions will not connect; the Controller shows "Firmware mismatch".</p>
+    <p><strong>After an update both units start on radio channel 0.</strong> If you use another
+      channel, connect them, then set it again in the Controller's Setup menu (Channel, then Save).</p>
+    <p>Never update with an igniter connected. After updating, do a test-light check before the
+      next live firing.</p>
+  </div>
+
+  <section>
+    <h2>Controller</h2>
+    <p class="board">Heltec Vision Master E290 (handheld with the e-ink screen)</p>
+    <ol>
+      <li>Use <strong>Chrome</strong> or <strong>Edge</strong> on a computer (not a phone).</li>
+      <li>Plug the Controller into the computer with a USB-C data cable.</li>
+      <li>Click <strong>Install</strong>, pick the Controller's port in the list, and confirm.</li>
+      <li>Wait for "Installation complete" (about a minute). The Controller restarts.</li>
+    </ol>
+    <div class="action">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate">Install Controller firmware</button>
+        <span slot="unsupported">This browser cannot install firmware. Use Chrome or Edge on a computer.</span>
+        <span slot="not-allowed">Firmware install needs a secure (https) page.</span>
+      </esp-web-install-button>
+    </div>
+    <p class="note">If the port does not appear or the install cannot connect: unplug the
+      Controller, hold its <kbd>BOOT</kbd> button while plugging it back in, release it, and
+      click Install again. When it is done, unplug and plug it in once more to restart.</p>
+    <p class="note">The load cell table and selected load cell are kept. The radio channel is reset to 0.</p>
+  </section>
+
+  <section>
+    <h2>Sample Box</h2>
+    <p class="board">Adafruit Feather RP2040 RFM (inside the box on the pad)</p>
+    <ol>
+      <li>Download the firmware file:</li>
+    </ol>
+    <div class="action">
+      <a class="btn" href="samplebox/TestStandSampleBox-v4.6.uf2" download>Download Sample Box firmware</a>
+    </div>
+    <ol start="2">
+      <li>Unplug the battery. Hold the Feather's <kbd>BOOT</kbd> button and plug it into the
+        computer with a USB data cable, then release the button.</li>
+      <li>A drive named <strong>RPI-RP2</strong> appears, like a USB stick.</li>
+      <li>Drag the downloaded <code>.uf2</code> file onto that drive. The drive disappears and the
+        Feather restarts with the new firmware.</li>
+    </ol>
+    <p class="note">Works in any browser. Every install from this file resets the box's radio
+      channel to 0, even if the box already had this version. The SD card (MAC.TXT, LOADCELL.TXT
+      and test logs) is not changed.</p>
+  </section>
+
+  <footer>
+    After both units are updated: power on the Controller first, then the Sample Box within 10 seconds.
+  </footer>
+</main>
+</body>
+</html>
