@@ -77,7 +77,9 @@
     <ol>
       <li>Use <strong>Chrome</strong> or <strong>Edge</strong> on a computer (not a phone).</li>
       <li>Plug the Controller into the computer with a USB-C data cable.</li>
-      <li>Click <strong>Install</strong>, pick the Controller's port in the list, and confirm.</li>
+      <li>Click <strong>Install</strong> and pick the Controller's port in the list. It is usually
+        called <strong>USB JTAG/serial debug unit</strong> (with a COM number on Windows). Not sure?
+        Unplug the Controller and see which entry disappears. Then click Connect and confirm.</li>
       <li>Wait for "Installation complete" (about a minute). The Controller restarts.</li>
     </ol>
     <div class="action">
@@ -87,9 +89,10 @@
         <span slot="not-allowed">Firmware install needs a secure (https) page.</span>
       </esp-web-install-button>
     </div>
-    <p class="note">If the port does not appear or the install cannot connect: unplug the
-      Controller, hold its <kbd>BOOT</kbd> button while plugging it back in, release it, and
-      click Install again. When it is done, unplug and plug it in once more to restart.</p>
+    <p class="note">The BOOT button is normally not needed. Only if the port does not appear or the
+      install cannot connect: unplug the Controller, hold its <kbd>BOOT</kbd> button while plugging
+      it back in, release it, and click Install again. When it is done, unplug and plug it in once
+      more to restart.</p>
     <p class="note">The load cell table and selected load cell are kept. The radio channel is reset to 0.</p>
   </section>
 
